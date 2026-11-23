@@ -341,6 +341,7 @@ func (s *Server) routes() {
 	s.handleAPI("DELETE /api/v1/users/me/tokens/{id}", s.revokeUserToken)
 	// More specific than {id}, so it wins; token ids are all "token-…".
 	s.handleAPI("DELETE /api/v1/users/me/tokens/current", s.revokeCurrentUserToken)
+	s.handleAPI("GET /api/v1/users/me/recents", s.listCurrentUserRecents)
 	s.handleAPI("GET /api/v1/users/me/subsonic", s.getSubsonicCredential)
 	s.handleAPI("POST /api/v1/users/me/subsonic", s.createSubsonicCredential)
 	s.handleAPI("DELETE /api/v1/users/me/subsonic", s.deleteSubsonicCredential)
