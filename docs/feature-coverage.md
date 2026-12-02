@@ -26,10 +26,10 @@ replace, plus what's intentionally out of scope.
 | Smart playlists                        | ❌ deferred |
 | ReplayGain normalization               | ❌ intentional (bit-perfect directive) |
 | Transcoding                            | ❌ intentional |
-| Lyrics                                 | ❌ deferred |
+| Lyrics                                 | ✅ embedded lyrics read at scan, returned with each track |
 | Public share links                     | ❌ deferred |
-| LDAP / OIDC / SSO                      | ❌ deferred |
-| ListenBrainz                           | ❌ deferred (cheap to add — same shape as Last.fm) |
+| LDAP / OIDC / SSO                      | ✅ LDAP and OIDC sign-in |
+| ListenBrainz                           | ✅ per-user token, listens held in a durable queue until delivered |
 
 ## Replacing Audiobookshelf (audiobooks + podcasts)
 
