@@ -146,9 +146,17 @@ func TestExploPlaylistImportThroughTheAPI(t *testing.T) {
 	}
 	mu.Unlock()
 
+	// Explo seeing the request comes before samo records it, so the view can
+	// still say "waiting" for a moment.
 	var view explo.PlaylistImport
-	res = call("GET", "/api/v1/music/playlists/"+imported.Playlist.ID+"/import", "")
-	json.Unmarshal(res.Body.Bytes(), &view)
+	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(20 * time.Millisecond) {
+		res = call("GET", "/api/v1/music/playlists/"+imported.Playlist.ID+"/import", "")
+		view = explo.PlaylistImport{}
+		json.Unmarshal(res.Body.Bytes(), &view)
+		if res.Code != 200 || len(view.Tracks) < 2 || view.Tracks[1].State != "queued" || time.Now().After(deadline) {
+			break
+		}
+	}
 	if res.Code != 200 || view.Title != "CHET BAKER BALLADS" || view.Tracks[1].State != explo.RequestDownloading || !strings.Contains(view.Tracks[1].Message, "download slot") {
 		t.Fatalf("import view %d %s", res.Code, res.Body.String())
 	}

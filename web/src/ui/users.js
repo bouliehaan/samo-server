@@ -62,7 +62,7 @@ export async function renderUsers(main) {
     const box = detail.querySelector('#userIdentities');
     if (!box || !selectedID) return;
     const forID = selectedID;
-    let items = [];
+    let items;
     try { items = (await api('/api/v1/users/' + encodeURIComponent(forID) + '/identities')).items || []; } catch { return; }
     if (forID !== selectedID || !items.length) return;
     box.innerHTML = '<span class="panel-sub">Signs in through:</span>' + items.map(item => `<div class="users-identity">

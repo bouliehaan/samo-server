@@ -224,7 +224,7 @@ export function channelScheduleStatusBody(status, channelID) {
   })();
   const mismatched = status.usingFallbackZone && browserZone && browserZone !== status.timezone;
 
-  let detail = "";
+  let detail;
   if (status.activeRule) {
     const window = minuteToHHMM(status.activeRule.startMinute) + "–" + minuteToHHMM(status.activeRule.endMinute);
     detail = "slot " + escapeHTML(status.activeRule.label || "(unnamed)") + " " + escapeHTML(window);

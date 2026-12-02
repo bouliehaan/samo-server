@@ -24,7 +24,7 @@ export default defineConfig({
     manifest: "manifest.json",
     // Hashed filenames let the assets be served immutable and cached forever;
     // the manifest is what keeps the page shells pointing at the current ones.
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         app: resolve(import.meta.dirname, "src/app.js"),
         setup: resolve(import.meta.dirname, "src/setup.js"),
@@ -41,7 +41,7 @@ export default defineConfig({
     // The dashboard is served over a LAN from the user's own box. Readable
     // stack traces in the browser console are worth more here than the last
     // few kilobytes, so keep names and ship maps.
-    minify: "esbuild",
+    minify: true,
     sourcemap: true,
     target: "es2022",
   },

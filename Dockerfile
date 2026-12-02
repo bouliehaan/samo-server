@@ -9,7 +9,7 @@
 # in internal/api/web/build, so an image never ships a stale dashboard because
 # someone forgot to run `make ui`. Node is a build-time dependency only; it
 # does not reach the runtime image.
-FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS web
+FROM --platform=$BUILDPLATFORM node:26-trixie-slim AS web
 # Mirror the repo layout: vite.config.js writes to ../internal/api/web/build,
 # so the output lands at /src/internal/api/web/build.
 WORKDIR /src/web
@@ -26,7 +26,7 @@ COPY internal/api/assets /src/internal/api/assets
 RUN npm run build
 
 # ---- build stage -----------------------------------------------------------
-FROM --platform=$BUILDPLATFORM golang:1.26-bookworm AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-trixie AS build
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
@@ -47,7 +47,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -trimpath -ldflags "-s -w" -o /out/samo-server ./cmd/samo-server
 
 # ---- runtime stage ---------------------------------------------------------
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 # ffmpeg + ffprobe for transcoding/probing; fpcalc (libchromaprint-tools) for
 # the explo audio fingerprinting; ca-certificates for HTTPS to podcast feeds

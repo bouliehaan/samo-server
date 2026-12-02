@@ -221,7 +221,7 @@ export function mountExploSearch(host, library, libraryInput) {
   function renderTracks(album) {
     const entry = albumJobs.get(album.id);
     const detail = details.get(album.id);
-    let tracks = [];
+    let tracks;
     if (entry) {
       tracks = tracksOf(entry.view).map((track) => ({number: track.albumTrack && track.albumTrack.number, disc: track.albumTrack && track.albumTrack.disc,
         title: track.title, artist: track.artist, durationMs: track.durationMs, job: track.job}));

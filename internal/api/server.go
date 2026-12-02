@@ -27,7 +27,6 @@ import (
 	"github.com/bouliehaan/samo-server/internal/lastfm"
 	"github.com/bouliehaan/samo-server/internal/libraries"
 	"github.com/bouliehaan/samo-server/internal/listenbrainz"
-	"github.com/bouliehaan/samo-server/internal/wrapped"
 	"github.com/bouliehaan/samo-server/internal/log"
 	"github.com/bouliehaan/samo-server/internal/loudness"
 	"github.com/bouliehaan/samo-server/internal/metadata"
@@ -41,6 +40,7 @@ import (
 	"github.com/bouliehaan/samo-server/internal/serverid"
 	"github.com/bouliehaan/samo-server/internal/sources"
 	"github.com/bouliehaan/samo-server/internal/users"
+	"github.com/bouliehaan/samo-server/internal/wrapped"
 )
 
 type ServerOptions struct {

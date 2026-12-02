@@ -8,6 +8,7 @@ import (
 	"image/png"
 	"net/http"
 	"net/http/httptest"
+	"os/exec"
 	"strings"
 	"testing"
 
@@ -43,6 +44,9 @@ func distinctPNG(seed int) []byte {
 // TWO distinct covers, not one. Explore's tracks all share one folder-derived
 // album, so a collapse to one cover is the whole "stuck on the ship" symptom.
 func TestExplorePlaylistGridsFromPerTrackCovers(t *testing.T) {
+	if _, err := exec.LookPath("ffmpeg"); err != nil {
+		t.Skip("ffmpeg not on PATH; the grid is composited by ffmpeg")
+	}
 	ctx := context.Background()
 	db, exploDir := setupExploTestDB(t)
 
